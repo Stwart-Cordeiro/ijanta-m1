@@ -21,21 +21,18 @@ comprovantes** no bucket do Lab 1 (least privilege).
 ## Passos
 
 1. **Linha de base do sensor.** Rode o Checkov e guarde a saída:
-
    ```bash
-   checkov -f iam_policy.tf --compact | tee /tmp/checkov-antes.txt
+     checkov -f iam_policy.tf --compact | tee /tmp/checkov-antes.txt
    ```
 
-   Anote os IDs que falharam. Esta linha de base não depende da opinião do agente.
-
+     Anote os IDs que falharam. Esta linha de base não depende da opinião do agente.
 2. **Auditoria.** No OpenCode, use o prompt de auditoria (abaixo). O agente **só lê** nesta etapa.
 3. **Reescrita.** Use o prompt de reescrita. Leia o diff antes de aprovar.
 4. **Prova.** Rode o sensor de novo e compare:
-
    ```bash
-   terraform validate
-   checkov -f iam_policy.tf --compact | tee /tmp/checkov-depois.txt
-   git diff iam_policy.tf
+     terraform validate
+     checkov -f iam_policy.tf --compact | tee /tmp/checkov-depois.txt
+     git diff iam_policy.tf
    ```
 
 ## Prompts
@@ -67,10 +64,10 @@ Antes de editar, liste os arquivos que vai mudar. Formato: só HCL.
 
 ## Pronto quando
 
-- [ ] Nenhum `"*"` em `Action` ou `Resource`
-- [ ] `Resource` aponta o ARN do bucket por referência (`aws_s3_bucket.comprovantes.arn`)
-- [ ] O Checkov não acusa mais o curinga (CKV_AWS_62, CKV_AWS_63 e CKV_AWS_355 em `PASSED`)
-- [ ] `terraform validate` continua em `Success`
+- [x] Nenhum `"*"` em `Action` ou `Resource`
+- [x] `Resource` aponta o ARN do bucket por referência (`aws_s3_bucket.comprovantes.arn`)
+- [x] O Checkov não acusa mais o curinga (CKV_AWS_62, CKV_AWS_63 e CKV_AWS_355 em `PASSED`)
+- [x] `terraform validate` continua em `Success`
 
 ## O que o Checkov acusa na policy legada
 

@@ -10,25 +10,25 @@ Quem escreve é o OpenCode; quem lê, aprova e valida é você.
 ## Passos
 
 1. No terminal do Codespace ou no seu terminal local, na raiz do repositório, rode:
-
    ```bash
-   opencode
+    opencode
    ```
-
 2. **Etapa 1:** cole o prompt da etapa 1 (abaixo). Ele é o exemplo das cinco partes de um prompt restrito.
+
    O agente cria `provider.tf` e `variables.tf`.
 3. **Etapa 2:** escreva o seu prompt a partir dos requisitos da etapa 2 e cole no OpenCode.
+
    Com o seu prompt, o agente cria `s3_comprovantes.tf`.
 4. **Leia cada mudança antes de aprovar.** O OpenCode pede aprovação (`ask`) antes de editar arquivo ou
+
    rodar comando. Confira o diff contra o checklist. Se algo estiver fora, recuse e peça a correção.
 5. Valide no terminal (fora do OpenCode, ou aprovando o comando nele):
-
    ```bash
-   terraform init -backend=false
-   terraform validate
+    terraform init -backend=false
+    terraform validate
    ```
 
-   Ninguém precisa de conta AWS: `-backend=false` e o `validate` não acessam a nuvem.
+    Ninguém precisa de conta AWS: `-backend=false` e o `validate` não acessam a nuvem.
 
 ## Prompts
 
@@ -60,8 +60,7 @@ Agora o prompt é seu. Use o da etapa 1 como modelo e escreva um prompt com as c
 - só argumentos documentados do provider
 - saída só em HCL, sem explicação
 
-<details>
-<summary>Plano B: travou para escrever o prompt?</summary>
+Plano B: travou para escrever o prompt?
 
 Responda a estas perguntas e cada resposta vira uma linha do seu prompt:
 
@@ -87,7 +86,7 @@ Restrições:
 Formato: ____.
 ```
 
-</details>
+
 
 As cinco partes do prompt: papel, tarefa, contexto, restrições e formato.
 Cada restrição vira um item que você confere no diff.
@@ -104,9 +103,9 @@ Os três apontam para `aws_s3_bucket.comprovantes.id`. Nenhum deles fica como bl
 
 ## Pronto quando
 
-- [ ] `terraform validate` retorna `Success! The configuration is valid.`
-- [ ] Os 3 atributos do checklist aparecem como recursos separados
-- [ ] O print **não** mostra a chave do AI Studio nem nenhum tfstate
+- [x] `terraform validate` retorna `Success! The configuration is valid.`
+- [x] Os 3 atributos do checklist aparecem como recursos separados
+- [x] O print **não** mostra a chave do AI Studio nem nenhum tfstate
 
 ### Entrega do M1
 
@@ -134,6 +133,6 @@ Elas ficam fora deste repositório para o OpenCode não encontrar a resposta enq
 ## Terminou antes?
 
 - Rode o seu prompt da etapa 2 de novo, num arquivo temporário, e compare as duas saídas com `diff`.
-  O mesmo prompt gera código diferente: a saída do modelo é probabilística.
+O mesmo prompt gera código diferente: a saída do modelo é probabilística.
 - Faça o [desafio do MiniStack](../desafio/README.md#b-plan-apply-e-destroy-no-ministack):
-  plan, apply e destroy deste bucket num emulador local de AWS.
+plan, apply e destroy deste bucket num emulador local de AWS.

@@ -1,15 +1,48 @@
-# Legado: policy do worker de pagamentos da iJanta.
-# Funciona, passa no terraform validate e está em produção há anos.
-# Lab 2: auditar e restringir esta policy ao bucket de comprovantes do Lab 1.
-
 resource "aws_iam_policy" "pagamentos" {
-  name = "ijanta-pagamentos-worker"
+  name        = "ijanta-pagamentos-worker"
+  description = "Permite ao worker de pagamentos listar, ler e gravar comprovantes no bucket dedicado"
+
+  tags = {
+    Project = "ijanta"
+    Env     = var.environment
+  }
+
   policy = jsonencode({
     Version = "2012-10-17"
-    Statement = [{
-      Effect   = "Allow"
-      Action   = "*"
-      Resource = "*"
-    }]
+    Statement = [
+      {
+        Sid      = "ListComprovantes"
+        Effect   = "Allow"
+        Action   = ["s3:ListBucket"]
+        Resource = aws_s3_bucket.comprovantes.arn
+        Condition = {
+          Bool = {
+            "aws:SecureTransport" = "true"
+          }
+        }
+      },
+      {
+        Sid      = "ReadComprovantes"
+        Effect   = "Allow"
+        Action   = ["s3:GetObject"]
+        Resource = "${aws_s3_bucket.comprovantes.arn}/*"
+        Condition = {
+          Bool = {
+            "aws:SecureTransport" = "true"
+          }
+        }
+      },
+      {
+        Sid      = "WriteComprovantes"
+        Effect   = "Allow"
+        Action   = ["s3:PutObject"]
+        Resource = "${aws_s3_bucket.comprovantes.arn}/*"
+        Condition = {
+          Bool = {
+            "aws:SecureTransport" = "true"
+          }
+        }
+      }
+    ]
   })
 }
